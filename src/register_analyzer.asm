@@ -147,3 +147,30 @@ based_indexed_done:
 
 memory_addressing_done:
     nop
+
+    ; PART 3: PROCESSOR FLAGS
+
+    ; Zero Flag
+
+    mov rax, 25
+    sub rax, 25
+
+zero_flag_done:
+    nop
+
+    ; Carry Flag and Sign Flag
+
+    mov ax, 3
+    sub ax, 5
+
+carry_sign_done:
+    nop
+
+
+    ; Overflow Flag
+  
+    mov al, 127
+    add al, 1
+
+overflow_done:
+    nop
