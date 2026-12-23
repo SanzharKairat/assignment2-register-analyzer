@@ -1,0 +1,6 @@
+*.exe
+*.obj
+*.o
+*.tmp
+*.log
+Thumbs.db
