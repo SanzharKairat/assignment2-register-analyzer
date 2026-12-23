@@ -174,3 +174,45 @@ carry_sign_done:
 
 overflow_done:
     nop
+
+
+; PART 4: BITWISE OPERATIONS
+
+    ; AND
+
+    mov al, [bit_a]
+    and al, [bit_b]
+    mov [and_result], al
+
+and_done:
+    nop
+
+    ; OR
+
+    mov al, [bit_a]
+    or al, [bit_b]
+    mov [or_result], al
+
+or_done:
+    nop
+
+    ; XOR
+
+    mov al, [bit_a]
+    xor al, [bit_b]
+    mov [xor_result], al
+
+xor_done:
+    nop
+
+    ; NOT
+
+    mov al, [bit_a]
+    not al
+    mov [not_result], al
+
+not_done:
+    nop
+
+program_end:
+    ret
