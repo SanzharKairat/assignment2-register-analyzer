@@ -9,3 +9,141 @@ section .data
 
     ; Part 2
     numbers     dq 10, 20, 30, 40, 50
+    
+    ; Memory results
+    indirect_result  dq 0
+    indexed_result   dq 0
+    second_result    dq 0
+    third_result     dq 0
+    fifth_result     dq 0
+
+    ; Part 4
+    bit_a       db 0x3C
+    bit_b       db 0x0F
+
+    and_result  db 0
+    or_result   db 0
+    xor_result  db 0
+    not_result  db 0
+
+
+section .text
+global main
+
+main:
+    mov rbp, rsp
+
+
+; PART 1A: GENERAL-PURPOSE REGISTERS
+
+    ; Task 1: Load declared values into registers
+
+    mov rax, [value_a]
+    mov rbx, [value_b]
+    mov rcx, [value_c]
+
+    mov al, [byte_data]
+
+    xor rdx, rdx
+    mov dx, [word_data]
+
+task1_done:
+    nop
+    
+    ; PART 1B
+    ; RAX, EAX, AX, AH, AL 
+
+    mov rax, 0x123456789ABCDEF0
+
+rax_initial:
+    nop
+
+    mov al, 0x55
+
+rax_after_al:
+    nop
+
+    mov ax, 0x1122
+
+rax_after_ax:
+    nop
+
+    mov eax, 0xAABBCCDD
+
+rax_after_eax:
+    nop
+
+
+    mov rbx, 0x1122334455667788
+    mov bl, 0xAA
+    mov bx, 0x1234
+    mov ebx, 0xAABBCCDD
+
+    mov rcx, 0x1122334455667788
+    mov cl, 0xAA
+    mov cx, 0x1234
+    mov ecx, 0xAABBCCDD
+
+    mov rdx, 0x1122334455667788
+    mov dl, 0xAA
+    mov dx, 0x1234
+    mov edx, 0xAABBCCDD
+
+registers_done:
+    nop
+
+
+; PART 2A: REGISTER AND IMMEDIATE ADDRESSING
+
+    mov rax, rbx
+
+    mov rcx, 100
+    mov rdx, 0x1234
+
+addressing_done:
+    nop
+
+
+; PART 2B: MEMORY ADDRESSING
+
+    ; Task 1
+
+    mov rax, [numbers]
+
+direct_addressing_done:
+    nop
+
+    ; Task 2.
+
+    lea rbx, [numbers]
+    mov rax, [rbx]
+    mov [indirect_result], rax
+
+indirect_addressing_done:
+    nop
+
+    ; Task 3
+
+    lea rbx, [numbers]
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]
+    mov [indexed_result], rax
+
+based_indexed_done:
+    nop
+
+    ; Task 4
+
+    lea rbx, [numbers]
+
+    mov rax, [rbx + 1*8]
+    mov [second_result], rax
+
+    mov rax, [rbx + 2*8]
+    mov [third_result], rax
+
+    mov rax, [rbx + 4*8]
+    mov [fifth_result], rax
+
+memory_addressing_done:
+    nop
